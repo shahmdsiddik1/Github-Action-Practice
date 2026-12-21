@@ -1,0 +1,17 @@
+# workflows (no indentation needed for naming the workflow) 
+name: hello
+
+#on tells when the workflow should run 
+on:
+  workflow_dispatch:
+  
+#jobs tells what workflow should do , there can be one or more jobs , hence we write jobs.
+jobs:
+  say-hello:
+  # creates an epharmal container with ubuntu running 
+    runs-on: ubuntu-latest
+  # that empharmal container will have steps to execute. 
+    steps:
+      - name: say hello to everyone
+        run: echo "hello dosto "
+  
