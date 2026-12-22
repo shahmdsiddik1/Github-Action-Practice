@@ -4,27 +4,41 @@ name: CI
 on: 
   push:
     branches: [main]
-
+  #If your tests or build tools require a specific environment, 
+#you can run an entire job inside a pre-built Docker container instead of directly on the runner's virtual machine:
 jobs:
-  build-and-push:
+  test-in-container:
     runs-on: ubuntu-latest
+    container:
+      image: node:20
+      env:
+        NODE_ENV: test
     steps:
-      - name: checkout the code
-        run: action/checkout@v7
-      - name: Set up Docker Buildx
-        uses: docker/setup-buildx-action@v4
+      - uses: actions/checkout@v4
+      - run: npm ci
+      - run: npm test
+
+  # if you want for docker image repo present in github     
+# jobs:
+  # build-and-push:
+  #   runs-on: ubuntu-latest
+  #   steps:
+  #     - name: checkout the code
+  #       run: action/checkout@v7
+  #     - name: Set up Docker Buildx
+  #       uses: docker/setup-buildx-action@v4
 
       - name: Log in to Docker Hub
         uses: docker/login-action@v4
         with:
           username: ${{ vars.DOCKERHUB_USERNAME }}
           password: ${{ secrets.DOCKERHUB_TOKEN }}
-      # - name: Build and push
-      #   uses: docker/build-push-action@v7
-      #   with:
-      #     context: .
-      #     push: true
-      #     tags: ${{ vars.DOCKERHUB_USERNAME }}/my-app:latest
+      - name: Build and push
+        uses: docker/build-push-action@v7
+        with:
+          context: .
+          push: true
+          tags: ${{ vars.DOCKERHUB_USERNAME }}/my-app:latest
         
     
 
