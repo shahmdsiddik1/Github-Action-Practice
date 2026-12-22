@@ -1,26 +1,27 @@
-name: Lint Python Code
+#whenever someone changes the python code , the linter will checks if the syntax , format , identation (linting ) is correct or not 
+name: Auto linter 
 
 on:
   push:
-    paths:
-      - '**.py'
+    paths: "*.py"
 
 jobs:
   lint:
     runs-on: ubuntu-latest
     steps:
+    # this step will automatically clone the code of the current branch into the runner
       - name: Checkout code
         uses: actions/checkout@v4
-
+    # this step will install python
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
           # Uncomment the line below ONLY if you have a requirements.txt or pyproject.toml file
           # cache: "pip"
-
+      # this step will install the linting tool 
       - name: Install Ruff
         run: pip install ruff
-
+     # this step will run the linter
       - name: Run Ruff
         run: ruff check .
