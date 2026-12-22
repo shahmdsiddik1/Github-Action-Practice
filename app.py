@@ -1,12 +1,8 @@
-from flask import Flask, render_template
-app = Flask(__name__)
+def calculate_sum(a: int, b: int) -> int:
+    result = a + b
+    return result
 
 
-@app.route('/')
-def hello_world():
-    return render_template('index.html')
-
-
-@app.route('/health')
-def health():
-    return 'Server is up and running'
+if __name__ == "__main__":
+    total = calculate_sum(5, 10)
+    print(f"The total is: {total}"
