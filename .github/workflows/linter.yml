@@ -2,10 +2,25 @@ name: Lint Python Code
 
 on:
   push:
+    paths:
+      - '**.py'
 
 jobs:
   lint:
     runs-on: ubuntu-latest
     steps:
-      - name: checkout/clone the code 
-        uses: action/checkout@v4
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          # Uncomment the line below ONLY if you have a requirements.txt or pyproject.toml file
+          # cache: "pip"
+
+      - name: Install Ruff
+        run: pip install ruff
+
+      - name: Run Ruff
+        run: ruff check .
