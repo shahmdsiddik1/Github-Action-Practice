@@ -1,0 +1,11 @@
+name: Lint Python Code
+
+on:
+  push:
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - name: checkout/clone the code 
+        uses: action/checkout@v4
