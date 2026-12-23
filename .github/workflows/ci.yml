@@ -27,4 +27,4 @@ jobs:
         with:
           context: .
           push: true
-          tags: ${{ vars.DOCKERHUB_USERNAME }}/Github-Action-Practice/Dockerfile
+          tags: ${{ vars.DOCKERHUB_USERNAME }}/github-action-practice:latest
