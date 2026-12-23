@@ -1,5 +1,5 @@
-# Goal: Build the image for Devboard Frontend and push to docker hub
-name: CI 
+# Goal: Build the image for Devboard Frontend and push to Docker Hub
+name: CI
 
 on:
   push:
@@ -8,6 +8,7 @@ on:
 jobs:
   build-and-push:
     runs-on: ubuntu-latest
+
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -26,8 +27,4 @@ jobs:
         with:
           context: .
           push: true
-          tags: ${{ vars.DOCKERHUB_USERNAME }}/my-app:latest
-        
-    
-
-    
+          tags: ${{ vars.DOCKERHUB_USERNAME }}/devboard-frontend:latest
